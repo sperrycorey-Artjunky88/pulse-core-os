@@ -60,10 +60,10 @@ struct PulseFeed: Codable {
 }
 
 enum PulseLinks {
-    static let feed = URL(string: "https://sperrycorey-artjunky88.github.io/pulse-core-os/pulse.json")!
-    static let app = URL(string: "https://sperrycorey-artjunky88.github.io/pulse-core-os/app/")!
+    static let feed = URL(string: "https://raw.githack.com/sperrycorey-Artjunky88/pulse-core-os/main/pulse.json")!
+    static let app = URL(string: "https://raw.githack.com/sperrycorey-Artjunky88/pulse-core-os/main/app/")!
     static func story(_ s: PulseSignal?) -> URL {
-        guard let s, let u = URL(string: "https://sperrycorey-artjunky88.github.io/pulse-core-os/app/?story=\(s.id)") else { return app }
+        guard let s, let u = URL(string: "https://raw.githack.com/sperrycorey-Artjunky88/pulse-core-os/main/app/?story=\(s.id)") else { return app }
         return u
     }
 }
