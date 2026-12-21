@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Pulse OS</title>
+<meta name="theme-color" content="#05060b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulse OS">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../styles.css">
+<style>
+body{overscroll-behavior-y:none}
+.app{max-width:520px;margin:0 auto;padding:calc(14px + var(--sat)) calc(14px + var(--sar)) calc(110px + var(--sab)) calc(14px + var(--sal))}
+.apphead{display:flex;justify-content:space-between;align-items:flex-end;padding:6px 4px 14px}
+.apphead .eyebrow{font-size:12.5px;color:var(--muted);font-weight:650;letter-spacing:.04em;text-transform:uppercase}
+.apphead h1{margin:2px 0 0;font-size:32px;letter-spacing:-.03em;font-weight:780}
+.apphead .clock{flex-direction:column;align-items:flex-end;gap:0}
+.apphead .clock b{font-size:22px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,12,20,.94);border-top:1px solid var(--stroke);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);padding:8px 10px calc(8px + var(--sab))}
+.tabbar .inner{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tabbar button{border:0;background:transparent;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:650;padding:6px 0;border-radius:14px;cursor:pointer}
+.tabbar button .ic{font-size:22px;line-height:1}
+.tabbar button.on{color:#fff}
+.tabbar button.on .ic{filter:drop-shadow(0 0 8px rgba(124,156,255,.9))}
+.view{display:none}.view.on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{padding:16px;margin-bottom:12px}
+.hero .k{font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.hero h2{font-size:22px;line-height:1.25;margin:6px 0 6px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45}
+.lanerow{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.lanerow::-webkit-scrollbar{display:none}
+.pinbox{padding:14px;margin-bottom:12px}
+.pinbox textarea{width:100%;min-height:70px;resize:vertical;background:rgba(0,0,0,.28);border:1px solid var(--stroke);border-radius:14px;color:var(--text);font:inherit;font-size:16px;padding:10px 12px;outline:0}
+.pinrow{display:flex;gap:8px;margin-top:8px;align-items:center}
+.pinrow select{background:rgba(0,0,0,.28);border:1px solid var(--stroke);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:9px 10px;flex:1}
+.sect{padding:16px;margin-bottom:12px}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14.5px}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--muted)}
+.story{padding:18px}
+.story h2{font-size:24px;line-height:1.25;margin:8px 0}
+.back{margin-bottom:10px}
+.stage{min-height:200px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="apphead">
+    <div><div class="eyebrow" id="day"></div><h1 id="title">Brief</h1></div>
+    <div class="clock"><b id="clk">--:--</b><span>CT</span></div>
+  </header>
+
+  <section class="view" id="v-brief">
+    <div id="story"></div>
+    <div id="briefBody">
+      <div class="hero glass" id="hero"></div>
+      <div class="lanerow" id="briefLanes"></div>
+      <div class="cards" id="briefCards"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-radar">
+    <div class="pinbox glass">
+      <div style="font-weight:700;margin-bottom:8px">📌 Pin a signal</div>
+      <textarea id="pinText" placeholder="Jot a note or signal to track…" maxlength="220"></textarea>
+      <div class="pinrow">
+        <select id="pinLane"><option value="ai">AI &amp; MCP</option><option value="tech">Elon &amp; Tech</option><option value="politics">Politics</option><option value="family">Father-Daughter</option></select>
+        <button class="btn primary" id="pinBtn">Pin</button>
+      </div>
+    </div>
+    <div class="toolbar glass" style="padding:10px">
+      <label class="search"><span>⌕</span><input id="rq" type="search" placeholder="Search radar…" autocomplete="off"></label>
+      <button class="chip" id="rsaved">★ Saved</button>
+    </div>
+    <div class="lanerow" id="radarLanes"></div>
+    <div class="cards" id="radarCards"></div>
+  </section>
+
+  <section class="view" id="v-widgets">
+    <div class="sect glass">
+      <div class="seg" id="sizeSeg"><button data-size="s" class="on">Small</button><button data-size="m">Medium</button><button data-size="l">Large</button></div>
+      <div class="seg" id="modeSeg"><button data-mode="glass" class="on">Liquid Glass</button><button data-mode="tinted">Tinted</button><button data-mode="dark">Dark</button><button data-mode="light">Light</button></div>
+      <div class="stage" id="stage"></div>
+      <div id="wlist"></div>
+    </div>
+    <div class="sect glass">
+      <div style="font-weight:750;font-size:17px">Install widgets · 3 steps, no Mac</div>
+      <ol class="steps">
+        <li>Install the free <b>Scriptable</b> app from the App Store.</li>
+        <li>Tap <b>Copy</b> next to a widget size above. In Scriptable tap <b>+</b>, paste, tap the title to name it (e.g. “Pulse Small”), then <b>Done</b>.</li>
+        <li>Long-press your Home Screen → <b>Edit</b> → <b>Add Widget</b> → <b>Scriptable</b> → pick the matching size → long-press the widget → <b>Edit Widget</b> → choose your script.</li>
+      </ol>
+      <p class="steps" style="padding:0">Works in iOS 27 <b>Liquid Glass</b> and <b>Tinted</b> Home Screen modes. Tap any widget to open that story in this app.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-system">
+    <div class="sect glass"><div style="font-weight:750;font-size:17px;margin-bottom:4px">Live feed health</div><div id="health"></div><button class="btn small" id="recheck" style="margin-top:10px">Re-check feed</button></div>
+    <div class="sect glass">
+      <div style="font-weight:750;font-size:17px">Add to Home Screen</div>
+      <ol class="steps">
+        <li>In <b>Safari</b>, tap the <b>Share</b> button (square with an up arrow).</li>
+        <li>Scroll and tap <b>Add to Home Screen</b>.</li>
+        <li>Tap <b>Add</b>. Pulse OS opens full-screen like a native app.</li>
+      </ol>
+    </div>
+    <div class="sect glass"><div style="font-weight:750;font-size:17px;margin-bottom:4px">Surfaces</div>
+      <div class="kv"><span>Webpage</span><a href="../">Command Center ›</a></div>
+      <div class="kv"><span>Live JSON feed</span><a href="../pulse.json">pulse.json ›</a></div>
+      <div class="kv"><span>Saved bookmarks</span><b id="bmCount">0</b></div>
+      <div class="kv"><span>Pinned notes</span><b id="pinCount">0</b></div>
+    </div>
+  </section>
+</div>
+
+<nav class="tabbar"><div class="inner">
+  <button data-tab="brief"><span class="ic">▤</span>Brief</button>
+  <button data-tab="radar"><span class="ic">◎</span>Radar</button>
+  <button data-tab="widgets"><span class="ic">▦</span>Widgets</button>
+  <button data-tab="system"><span class="ic">⚙</span>System</button>
+</div></nav>
+
+<script src="../pulse.js"></script>
+<script>
+(async function(){
+  const P = Pulse;
+  P.startClock(document.getElementById('clk'));
+  let feed = await P.load();
+  const params = new URLSearchParams(location.search);
+  const st = { tab:'brief', lane: params.get('lane') || 'all', story: params.get('story'), rq:'', savedOnly:false, radarLane:'all' };
+  if(params.get('tab')) st.tab = params.get('tab');
+  document.getElementById('day').textContent = new Intl.DateTimeFormat('en-US',{ timeZone:'America/Chicago', weekday:'long', month:'long', day:'numeric' }).format(new Date());
+
+  const laneChips = (sel) => [{ id:'all', label:'All' }, ...(feed.lanes||[])].map(l => '<button class="chip" data-lane="' + l.id + '" data-scope="' + sel + '">' + (l.color ? '<i class="dot" style="background:' + l.color + '"></i>' : '') + P.esc(l.label) + '</button>').join('');
+  document.getElementById('briefLanes').innerHTML = laneChips('brief');
+  document.getElementById('radarLanes').innerHTML = laneChips('radar');
+
+  function setTab(t){
+    st.tab = t;
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t));
+    document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+    document.getElementById('title').textContent = { brief:'Brief', radar:'Radar', widgets:'Widgets', system:'System' }[t] || 'Brief';
+    window.scrollTo(0,0);
+  }
+  document.querySelector('.tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if(!b) return; if(st.story){ st.story = null; history.replaceState(null,'',location.pathname); } setTab(b.dataset.tab); render(); });
+
+  function renderBrief(){
+    const all = P.allSignals();
+    const storyBox = document.getElementById('story'), body = document.getElementById('briefBody');
+    if(st.story){
+      const s = all.find(x => x.id === st.story);
+      storyBox.innerHTML = '<button class="btn small back" id="backBtn">‹ Back to Brief</button>' + (s ?
+        '<article class="story glass card" style="--c:' + P.laneColor(s.lane) + '"><div class="meta"><span class="lane">' + P.esc(P.laneLabel(s.lane)) + '</span><span>·</span><span>' + P.esc(s.dateLabel || s.date) + '</span>' + (s.label && s.label !== 'Signal' ? '<span class="tag">' + P.esc(s.label) + '</span>' : '') + '</div><h2>' + P.esc(s.title) + '</h2><p style="font-size:16px">' + P.esc(s.summary || '') + '</p><div class="acts"><button class="iconbtn bm' + (P.isBookmarked(s.id) ? ' on' : '') + '" data-bm="' + P.esc(s.id) + '">' + (P.isBookmarked(s.id) ? '★ Saved' : '☆ Save') + '</button></div></article>'
+        : '<div class="empty glass">Story not found.</div>');
+      storyBox.style.display = ''; body.style.display = 'none';
+      document.getElementById('backBtn').onclick = () => { st.story = null; history.replaceState(null,'',location.pathname); render(); };
+      return;
+    }
+    storyBox.style.display = 'none'; body.style.display = '';
+    document.querySelectorAll('#briefLanes .chip').forEach(c => c.classList.toggle('on', c.dataset.lane === st.lane));
+    const list = P.filterSignals(all, { lane: st.lane });
+    const top = list[0];
+    document.getElementById('hero').innerHTML = top ? '<div class="k" style="color:' + P.laneColor(top.lane) + '">Top signal · ' + P.esc(P.laneLabel(top.lane)) + '</div><h2>' + P.esc(top.title) + '</h2><p>' + P.esc(top.summary || '') + '</p>'
+      : '<div class="empty">No signals in this lane.</div>';
+    document.getElementById('briefCards').innerHTML = list.slice(top ? 1 : 0).map(s => P.cardHTML(s)).join('');
+  }
+  function renderRadar(){
+    document.querySelectorAll('#radarLanes .chip').forEach(c => c.classList.toggle('on', c.dataset.lane === st.radarLane));
+    document.getElementById('rsaved').classList.toggle('on', st.savedOnly);
+    const list = P.filterSignals(P.allSignals(), { lane: st.radarLane, q: st.rq, savedOnly: st.savedOnly });
+    document.getElementById('radarCards').innerHTML = list.length ? list.map(s => P.cardHTML(s)).join('') : '<div class="empty">Nothing matches.</div>';
+  }
+  const pv = { size:'m', mode:'glass' };
+  function renderWidgets(){
+    document.querySelectorAll('#sizeSeg button').forEach(b => b.classList.toggle('on', b.dataset.size === pv.size));
+    document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === pv.mode));
+    const stage = document.getElementById('stage'); stage.classList.toggle('lightbg', pv.mode === 'light');
+    stage.innerHTML = P.widgetHTML(pv.size, pv.mode, feed);
+  }
+  async function renderSystem(){
+    const h = feed._health;
+    let widgetOk = false; try { await P.fetchWidget('pulse-small-widget.js'); widgetOk = true; } catch(e){}
+    const standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    document.getElementById('health').innerHTML =
+      '<div class="kv"><span>pulse.json</span><b style="color:' + (h.ok ? '#5EE0C5' : '#ff7b7b') + '">' + (h.ok ? '● Live · HTTP ' + h.status + ' · ' + h.ms + ' ms' : '● Offline') + '</b></div>' +
+      '<div class="kv"><span>Signals in feed</span><b>' + (feed.signals||[]).length + '</b></div>' +
+      '<div class="kv"><span>Feed updated</span><b>' + P.esc(feed.updatedLabel || '') + '</b></div>' +
+      '<div class="kv"><span>Widget files</span><b style="color:' + (widgetOk ? '#5EE0C5' : '#ff7b7b') + '">' + (widgetOk ? '● Reachable' : '● Unreachable') + '</b></div>' +
+      '<div class="kv"><span>Display mode</span><b>' + (standalone ? 'Home Screen app' : 'Browser tab') + '</b></div>' +
+      '<div class="kv"><span>Checked</span><b>' + new Intl.DateTimeFormat('en-US',{ timeZone:'America/Chicago', hour:'numeric', minute:'2-digit' }).format(h.at) + ' CT</b></div>';
+    document.getElementById('bmCount').textContent = P.bookmarks().length;
+    document.getElementById('pinCount').textContent = P.pins().length;
+  }
+  function render(){ if(st.tab === 'brief') renderBrief(); if(st.tab === 'radar') renderRadar(); if(st.tab === 'widgets') renderWidgets(); if(st.tab === 'system') renderSystem(); }
+
+  document.body.addEventListener('click', e => {
+    const lane = e.target.closest('[data-lane][data-scope]');
+    if(lane){ if(lane.dataset.scope === 'brief') st.lane = lane.dataset.lane; else st.radarLane = lane.dataset.lane; render(); return; }
+    const bm = e.target.closest('[data-bm]');
+    if(bm){ const on = P.toggleBookmark(bm.dataset.bm); P.toast(on ? 'Saved' : 'Removed from saved'); render(); return; }
+    const up = e.target.closest('[data-unpin]');
+    if(up){ P.removePin(up.dataset.unpin); P.toast('Pin removed'); render(); }
+  });
+  document.getElementById('rq').addEventListener('input', e => { st.rq = e.target.value; renderRadar(); });
+  document.getElementById('rsaved').onclick = () => { st.savedOnly = !st.savedOnly; renderRadar(); };
+  document.getElementById('pinBtn').onclick = () => {
+    const t = document.getElementById('pinText').value.trim(); if(!t){ P.toast('Type a note first'); return; }
+    P.addPin(t, document.getElementById('pinLane').value); document.getElementById('pinText').value = ''; P.toast('Pinned'); renderRadar();
+  };
+  document.getElementById('sizeSeg').onclick = e => { const b = e.target.closest('[data-size]'); if(b){ pv.size = b.dataset.size; renderWidgets(); } };
+  document.getElementById('modeSeg').onclick = e => { const b = e.target.closest('[data-mode]'); if(b){ pv.mode = b.dataset.mode; renderWidgets(); } };
+  document.getElementById('recheck').onclick = async () => { feed = await P.load(); renderSystem(); P.toast(feed._health.ok ? 'Feed is live' : 'Feed unreachable'); };
+  const wl = document.getElementById('wlist'); wl.innerHTML = P.widgetListHTML(); P.bindWidgetButtons(wl);
+
+  if(st.story) st.tab = 'brief';
+  setTab(['brief','radar','widgets','system'].includes(st.tab) ? st.tab : 'brief');
+  render();
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

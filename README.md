@@ -1,2 +1,8 @@
-# pulse-core-os
-Pulse Core-OS — webpage, iPhone app, and iOS 27 widgets on one live feed
+# Pulse Core-OS
+
+Webpage, installable iPhone app, and iOS 27 widgets powered by one live JSON feed (`pulse.json`).
+
+- Webpage: `/`
+- iPhone app (PWA): `/app/`
+- Live feed: `/pulse.json`
+- Widgets: `/widgets/` (Scriptable JS for Small, Medium, Large + SwiftUI WidgetKit bonus)

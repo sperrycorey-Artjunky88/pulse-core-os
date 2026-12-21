@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pulse Core-OS · Command Center</title>
+<meta name="description" content="Pulse Core-OS command center: AI & MCP, Elon & Tech, Politics, and Father-Daughter signals, plus iOS 27 widgets.">
+<meta name="theme-color" content="#05060b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top glass">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h3l2.5-6 4 12 2.5-6h6"/></svg></div><div><h1>Pulse Core-OS</h1><small>Command Center · one live feed for web, app & widgets</small></div></div>
+    <div class="clock"><b id="clk">--:--</b><span id="clkd"></span></div>
+    <nav class="nav"><a class="btn primary" href="app/">Open iPhone App</a><a class="btn" href="#widgets">Widgets</a><a class="btn" href="pulse.json">Live Feed</a></nav>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <div class="toolbar glass">
+    <label class="search"><span>⌕</span><input id="q" type="search" placeholder="Search signals…" autocomplete="off"></label>
+    <div class="chips" id="chips"></div>
+    <button class="chip" id="saved">★ Saved</button>
+  </div>
+
+  <main class="layout">
+    <section class="panel glass">
+      <h2>Signal Board <span id="count"></span></h2>
+      <div class="cards" id="cards"></div>
+    </section>
+    <aside class="panel glass" id="widgets">
+      <h2>iOS 27 Widget Previewer <span>Scriptable · no Mac</span></h2>
+      <div class="seg" id="sizeSeg"><button data-size="s" class="on">Small</button><button data-size="m">Medium</button><button data-size="l">Large</button></div>
+      <div class="seg" id="modeSeg"><button data-mode="glass" class="on">Liquid Glass</button><button data-mode="tinted">Tinted</button><button data-mode="dark">Dark</button><button data-mode="light">Light</button></div>
+      <div class="stage" id="stage"></div>
+      <div id="wlist"></div>
+      <h2 style="margin-top:18px">Install on iPhone</h2>
+      <ol class="steps">
+        <li>Install the free <b>Scriptable</b> app from the App Store.</li>
+        <li>Tap <b>Copy</b> on a widget above, open Scriptable, tap <b>+</b>, paste, and name it.</li>
+        <li>Long-press the Home Screen → <b>Edit</b> → <b>Add Widget</b> → <b>Scriptable</b>, then pick the size and choose your script.</li>
+      </ol>
+    </aside>
+  </main>
+  <p class="foot" id="foot">Pulse Core-OS</p>
+</div>
+<script src="pulse.js"></script>
+<script>
+(async function(){
+  const P = Pulse;
+  P.startClock(document.getElementById('clk'), document.getElementById('clkd'));
+  const feed = await P.load();
+  const state = { lane: new URLSearchParams(location.search).get('lane') || 'all', q:'', savedOnly:false };
+  const lanes = [{ id:'all', label:'All' }, ...(feed.lanes||[])];
+  const chips = document.getElementById('chips');
+  chips.innerHTML = lanes.map(l => '<button class="chip" data-lane="' + l.id + '">' + (l.color ? '<i class="dot" style="background:' + l.color + '"></i>' : '') + P.esc(l.label) + '</button>').join('');
+
+  function renderStats(){
+    const sig = feed.signals || [];
+    document.getElementById('stats').innerHTML = (feed.lanes||[]).map(l =>
+      '<div class="stat glass"><div class="k"><i class="dot" style="background:' + l.color + '"></i>' + P.esc(l.label) + '</div><div class="v">' + sig.filter(s => s.lane === l.id).length + '</div></div>').join('');
+  }
+  function render(){
+    chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.lane === state.lane));
+    document.getElementById('saved').classList.toggle('on', state.savedOnly);
+    const list = P.filterSignals(P.allSignals(), state);
+    document.getElementById('count').textContent = list.length + ' of ' + P.allSignals().length;
+    document.getElementById('cards').innerHTML = list.length ? list.map(s => P.cardHTML(s, { open:'app/' })).join('') : '<div class="empty">No signals match.</div>';
+  }
+  chips.addEventListener('click', e => { const b = e.target.closest('[data-lane]'); if(!b) return; state.lane = b.dataset.lane; render(); });
+  document.getElementById('saved').onclick = () => { state.savedOnly = !state.savedOnly; render(); };
+  document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; render(); });
+  document.getElementById('cards').addEventListener('click', e => {
+    const b = e.target.closest('[data-bm]'); if(!b) return;
+    const on = P.toggleBookmark(b.dataset.bm); P.toast(on ? 'Saved' : 'Removed from saved'); render();
+  });
+
+  const pv = { size:'s', mode:'glass' };
+  function renderPreview(){
+    document.querySelectorAll('#sizeSeg button').forEach(b => b.classList.toggle('on', b.dataset.size === pv.size));
+    document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === pv.mode));
+    const stage = document.getElementById('stage');
+    stage.classList.toggle('lightbg', pv.mode === 'light');
+    stage.innerHTML = P.widgetHTML(pv.size, pv.mode, feed);
+  }
+  document.getElementById('sizeSeg').onclick = e => { const b = e.target.closest('[data-size]'); if(b){ pv.size = b.dataset.size; renderPreview(); } };
+  document.getElementById('modeSeg').onclick = e => { const b = e.target.closest('[data-mode]'); if(b){ pv.mode = b.dataset.mode; renderPreview(); } };
+  const wl = document.getElementById('wlist'); wl.innerHTML = P.widgetListHTML(); P.bindWidgetButtons(wl);
+  const h = feed._health;
+  document.getElementById('foot').textContent = 'Pulse Core-OS · feed ' + (h.ok ? 'live (HTTP ' + h.status + ', ' + h.ms + ' ms)' : 'offline') + ' · updated ' + (feed.updatedLabel || '');
+  renderStats(); render(); renderPreview();
+  setInterval(renderPreview, 60000);
+})();
+</script>
+</body>
+</html>
