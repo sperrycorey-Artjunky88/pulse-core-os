@@ -22,5 +22,5 @@ def icon(n, path):
     for (x,y) in [P[0],P[-1]]:
         d.ellipse([x-w/2,y-w/2,x+w/2,y+w/2], fill=(255,255,255))
     img.resize((n,n), Image.LANCZOS).save(path, optimize=True)
-icon(192,"icons/icon-192.png"); icon(512,"icons/icon-512.png"); icon(180,"icons/apple-touch-icon.png")
+icon(192,"icons/icon-192.png"); icon(192,"icons/pulse-192.png"); icon(512,"icons/icon-512.png"); icon(180,"icons/apple-touch-icon.png")
 print("icons generated")
