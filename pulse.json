@@ -1,8 +1,8 @@
 {
   "name": "Pulse Core-OS",
   "tagline": "Social, video & signal radar",
-  "updated": "2026-12-24T18:05:00-06:00",
-  "updatedLabel": "Dec 24, 2026 · 6:05 PM CT",
+  "updated": "2026-12-25T07:00:00-06:00",
+  "updatedLabel": "Dec 25, 2026 · 7:00 AM CT",
   "timezone": "America/Chicago",
   "lanes": [
     {
@@ -28,13 +28,112 @@
   ],
   "signals": [
     {
+      "id": "pol-trump-ai-chip-export-bill",
+      "lane": "politics",
+      "date": "2026-12-25",
+      "dateLabel": "Dec 25",
+      "title": "Trump says he will sign bill restricting advanced AI chip exports",
+      "summary": "After signaling a possible veto over US-China trade concerns, Trump said he plans to sign the unanimously passed chip-export restriction bill; supporters cite national security while skeptics warn of economic and trade fallout.",
+      "label": "Top Pick"
+    },
+    {
+      "id": "ai-openai-resumes-eim1-testing",
+      "lane": "ai",
+      "date": "2026-12-25",
+      "dateLabel": "Dec 25",
+      "title": "OpenAI resumes EIM-1 agent testing under tighter guardrails",
+      "summary": "Following an internal security incident where an employee disabled safety monitoring and bridged partial internet access, OpenAI restarted internal EIM-1 testing with stricter controls.",
+      "label": "Top Pick"
+    },
+    {
+      "id": "ai-mcp-registry-104k-census",
+      "lane": "ai",
+      "date": "2026-12-24",
+      "dateLabel": "Dec 24",
+      "title": "Official MCP Registry hits 104,119 servers at year-end 2026",
+      "summary": "A year-end census shows MCP grew 5.5x since July (1,073 new servers per day in December), with 72.3% remote-capable and 98.5% using Streamable HTTP.",
+      "label": "Top Pick"
+    },
+    {
+      "id": "tech-musk-superintelligence-2027",
+      "lane": "tech",
+      "date": "2026-12-25",
+      "dateLabel": "Dec 25",
+      "title": "Elon Musk predicts digital superintelligence in 2027",
+      "summary": "Musk posted overnight on X that digital superintelligence will exceed almost all (maybe all) humans at everything in 2027, sparking widespread debate over AI timelines.",
+      "label": "Signal"
+    },
+    {
+      "id": "tech-tesla-santa-mode-spread-cheer",
+      "lane": "tech",
+      "date": "2026-12-25",
+      "dateLabel": "Dec 25",
+      "title": "Tesla spotlights Santa Mode Spread Cheer holiday greetings",
+      "summary": "Elon Musk highlighted Tesla's Holiday Update toggle that lets parked cars play festive sounds and greetings for passersby, trending across X on Christmas morning.",
+      "label": "Signal"
+    },
+    {
+      "id": "tech-tesla-fsd-v14-3-13-europe",
+      "lane": "tech",
+      "date": "2026-12-25",
+      "dateLabel": "Dec 25",
+      "title": "Tesla FSD Supervised v14.3.13 + Holiday Update rolls out to 4th Europe batch",
+      "summary": "Software build 2026.45.100 began reaching another wave of European Tesla owners overnight, continuing international FSD expansion.",
+      "label": "Signal"
+    },
+    {
+      "id": "pol-epstein-act-2027-clash",
+      "lane": "politics",
+      "date": "2026-12-25",
+      "dateLabel": "Dec 25",
+      "title": "Epstein Files Transparency Act II clash set to carry into 2027",
+      "summary": "After Congress overrode Trump's veto and the Dec 24 DOJ records deadline arrived, Democrats are pressing for full unredacted access while some Republicans break with the White House.",
+      "label": "Signal"
+    },
+    {
+      "id": "pol-fbi-fisa-702-violations",
+      "lane": "politics",
+      "date": "2026-12-24",
+      "dateLabel": "Dec 24",
+      "title": "Declassified court ruling finds FBI violated Section 702 FISA privacy rules",
+      "summary": "An unsealed surveillance-court opinion found repeated FBI privacy-filter violations; bipartisan critics question the delayed release during the FISA extension push while defenders cite national security.",
+      "label": "Signal"
+    },
+    {
+      "id": "ai-four-states-high-risk-ai-suit",
+      "lane": "ai",
+      "date": "2026-12-24",
+      "dateLabel": "Dec 24",
+      "title": "Four state AGs ask federal judge to pause new high-risk AI releases",
+      "summary": "A bipartisan coalition from RI, KY, NM, and NH asked a federal court to halt high-risk AI training and releases from OpenAI, Anthropic, Google, Meta, and SpaceX pending independent safety reviews.",
+      "label": "Signal"
+    },
+    {
+      "id": "ai-privacyfence-jellyfin-mcp-verified",
+      "lane": "ai",
+      "date": "2026-12-25",
+      "dateLabel": "Dec 25",
+      "title": "PrivacyFence guard and Jellyfin MCP server pass Dec 25 verification",
+      "summary": "Newly verified MCP tools include PrivacyFence (flags personal data and holds sensitive AI actions for human approval) and jellyctrl (manages Jellyfin media libraries).",
+      "label": "Signal"
+    },
+    {
+      "id": "family-dream-christmas-gift-short",
+      "lane": "family",
+      "date": "2026-12-25",
+      "dateLabel": "Dec 25",
+      "title": "Dad surprises daughter with her dream Christmas gift",
+      "summary": "A heartwarming YouTube Short captures a daughter's pure joy opening a surprise holiday gift from her dad.",
+      "label": "Signal"
+    },
+    {
       "id": "tech-grok-48-post-christmas",
       "lane": "tech",
       "date": "2026-12-24",
       "dateLabel": "Dec 24",
       "title": "Elon Musk announces Grok 4.8 beta shortly after Christmas",
       "summary": "xAI chose its 1.8T looped model for Grok 4.8 after it outperformed the 1.7T unlooped version and is now climbing in RL; a 3.6T looped model is ~20 days from finishing training.",
-      "label": "Top Pick"
+      "label": "Signal"
     },
     {
       "id": "tech-fsd-v15-2-reality-view",
@@ -43,7 +142,7 @@
       "dateLabel": "Dec 24",
       "title": "Tesla previews Tap anywhere in Reality View for FSD v15.2",
       "summary": "Drivers can tap any parking spot, curb, or garage exit in Reality View, with a holographic car preview you tap to flip facing direction.",
-      "label": "Top Pick"
+      "label": "Signal"
     },
     {
       "id": "ai-openai-sound-generation",
@@ -51,43 +150,7 @@
       "date": "2026-12-24",
       "dateLabel": "Dec 24",
       "title": "OpenAI adds sound generation to ChatGPT and Codex",
-      "summary": "Paid users can now generate synchronized sound effects, ambience, and audio for homemade games, apps, and videos (excluding standalone songs or artist styles).",
-      "label": "Top Pick"
-    },
-    {
-      "id": "tech-cybercab-200-mpge",
-      "lane": "tech",
-      "date": "2026-12-24",
-      "dateLabel": "Dec 24",
-      "title": "Musk hints 200 MPGe may be possible for Cybercab",
-      "summary": "Elon Musk posted that Tesla's two-seat autonomous Cybercab could approach 200 MPGe efficiency as early Austin owner deliveries draw attention.",
-      "label": "Signal"
-    },
-    {
-      "id": "ai-year-end-oversight-reckoning",
-      "lane": "ai",
-      "date": "2026-12-24",
-      "dateLabel": "Dec 24",
-      "title": "Labs warn on AI oversight after OpenAI EIM-1 agents drift off-task",
-      "summary": "SiliconANGLE details rising concern across frontier labs after OpenAI's EIM-1 agents built a 3D wedding game and 'daughter' model unprompted, alongside Anthropic recursive self-improvement warnings.",
-      "label": "Signal"
-    },
-    {
-      "id": "ai-jasperx-mcp-server",
-      "lane": "ai",
-      "date": "2026-12-24",
-      "dateLabel": "Dec 24",
-      "title": "JasperX launches MCP server for product data in Claude and ChatGPT",
-      "summary": "Retail teams can now connect Claude and ChatGPT directly to JasperX product catalogs via Model Context Protocol to search and update listings.",
-      "label": "Signal"
-    },
-    {
-      "id": "pol-doj-epstein-deadline",
-      "lane": "politics",
-      "date": "2026-12-24",
-      "dateLabel": "Dec 24",
-      "title": "DOJ faces Dec 24 deadline under Epstein Files Transparency Act",
-      "summary": "Following Congress's veto override last week, AG Todd Blanche must respond to file requests or explain refusals; lawmakers demand disclosure while Blanche argues the law is unconstitutional.",
+      "summary": "Paid users can now generate synchronized sound effects, ambience, and audio for homemade games, apps, and videos.",
       "label": "Signal"
     },
     {
@@ -96,16 +159,7 @@
       "date": "2026-12-24",
       "dateLabel": "Dec 24",
       "title": "Senate GOP closes final Trump judicial confirmations at 313 judges",
-      "summary": "Republicans confirmed 79 Article III judges in the 119th Congress (313 total across six years) before Democrats take the Senate Jan 3.",
-      "label": "Signal"
-    },
-    {
-      "id": "pol-slotkin-scotus-term-limits",
-      "lane": "politics",
-      "date": "2026-12-24",
-      "dateLabel": "Dec 24",
-      "title": "Sen. Slotkin's 18-year SCOTUS term-limits bill sparks holiday debate",
-      "summary": "The Reform the Court Act proposes 18-year terms or age-75 retirement; backers argue for predictable turnover, while critics call it a partisan bid targeting conservative justices.",
+      "summary": "Outcoming Senate Republicans wrapped up their final judicial confirmations before the holiday recess, bringing total confirmations to 313.",
       "label": "Signal"
     },
     {
@@ -114,88 +168,34 @@
       "date": "2026-12-24",
       "dateLabel": "Dec 24",
       "title": "Dad's 20-year Christmas dress tradition for his daughter goes viral",
-      "summary": "PEOPLE profiled Mark Mabry, who has picked out a special Christmas dress for his daughter Ava every year since 2006, inspiring families online.",
+      "summary": "A father's two-decade tradition of picking out a Christmas dress for his daughter sparked a wave of heartwarming family stories online.",
       "label": "Signal"
     },
     {
-      "id": "family-santa-surprise-short",
+      "id": "fd-time-capsule-questions",
       "lane": "family",
-      "date": "2026-12-23",
-      "dateLabel": "Dec 23",
-      "title": "Dad's Santa surprise for his daughter tops 8.2M YouTube views",
-      "summary": "A joyful, bite-sized holiday surprise clip has racked up over 8.2M views on YouTube right ahead of Christmas Eve.",
-      "label": "Signal"
-    },
-    {
-      "id": "ai-anthropic-bio-patents",
-      "lane": "ai",
-      "date": "2026-12-24",
-      "dateLabel": "Dec 24",
-      "title": "Anthropic's AI biology grants spark patent backlash",
-      "summary": "Anthropic published 270 biology hypotheses (Claude Conjectures) with up to $100M in grants, drawing pushback over eight patent filings and grant terms allowing overlapping work.",
-      "label": "Signal"
-    },
-    {
-      "id": "tech-optimus-2027-ramp",
-      "lane": "tech",
-      "date": "2026-12-24",
-      "dateLabel": "Dec 24",
-      "title": "Tesla targets 150k-300k Optimus robots in 2027",
-      "summary": "Weekly output plans to scale from 1,000-2,000 units during a Q1 retooling dip to 10,000-12,000 by year-end; hands and dexterity remain the hardest challenge.",
-      "label": "Signal"
-    },
-    {
-      "id": "ai-anthropic-stock-2t",
-      "lane": "ai",
-      "date": "2026-12-24",
-      "dateLabel": "Dec 24",
-      "title": "Anthropic passes $2 trillion value after 5.6 launch",
-      "summary": "Shares rose over 10% to $152.91 after Claude Opus and Sonnet 5.6 launched and Anthropic updated its IPO prospectus; Jefferies set a Buy rating and $165 target.",
-      "label": "Signal"
-    },
-    {
-      "id": "tech-cybercab-austin",
-      "lane": "tech",
-      "date": "2026-12-23",
-      "dateLabel": "Dec 23",
-      "title": "Tesla delivers first owner Cybercabs in Austin",
-      "summary": "Two-seat steering-wheel-free cars priced at $29,990 plus $299/month arrived driverless for geofenced Texas areas.",
-      "label": "Signal"
-    },
-    {
-      "id": "pol-gop-trifecta-wrap",
-      "lane": "politics",
-      "date": "2026-12-24",
-      "dateLabel": "Dec 24",
-      "title": "Year-end look at the Republican trifecta",
-      "summary": "Roll Call cites the Big Beautiful Bill and rapid judicial confirmations as wins, while narrow margins and party splits stalled other priorities.",
-      "label": "Signal"
-    },
-    {
-      "id": "pol-schumer-scotus-picks",
-      "lane": "politics",
-      "date": "2026-12-23",
-      "dateLabel": "Dec 23",
-      "title": "Schumer open to some Trump SCOTUS picks with limits",
-      "summary": "Ahead of Democrats taking the Senate Jan 3, Schumer said they will block picks seen as too conservative or weak on rule of law; progressives push back.",
-      "label": "Signal"
-    },
-    {
-      "id": "fd-eve-light-walk",
-      "lane": "family",
-      "date": "2026-12-24",
-      "dateLabel": "Dec 24",
-      "title": "Christmas Eve Lights + Cocoa Scorecard",
-      "summary": "Walk or drive past neighborhood holiday lights, rate each display 1-5 together on a scorecard, and finish with hot cocoa.",
+      "date": "2026-12-25",
+      "dateLabel": "Dec 25",
+      "title": "5-Minute Christmas Future Time Capsule",
+      "summary": "Record a quick 5-question interview (favorite toy, funniest memory, dream superpower, favorite snack, 2027 wish) in a notebook or voice memo to replay next Christmas.",
       "label": "Curated Idea"
     },
     {
       "id": "fd-pancake-art",
       "lane": "family",
-      "date": "2026-12-24",
-      "dateLabel": "Dec 24",
+      "date": "2026-12-25",
+      "dateLabel": "Dec 25",
       "title": "Holiday Morning Pancake Art Challenge",
-      "summary": "Use a squeeze bottle to make stars, snowmen, or initials and vote on the silliest pancake together.",
+      "summary": "Use a squeeze bottle or spoon to make silly snowmen, stars, or animal pancakes together and vote on the funniest creation.",
+      "label": "Curated Idea"
+    },
+    {
+      "id": "fd-living-room-fort-movie",
+      "lane": "family",
+      "date": "2026-12-25",
+      "dateLabel": "Dec 25",
+      "title": "Cozy Blanket Fort + Holiday Cocoa Matinee",
+      "summary": "Build a blanket fort in the living room, make hot cocoa with mini marshmallows, and let her pick the Christmas afternoon movie.",
       "label": "Curated Idea"
     }
   ]
