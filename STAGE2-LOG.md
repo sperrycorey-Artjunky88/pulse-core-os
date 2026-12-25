@@ -34,3 +34,25 @@ Append-only daily log for Stage Two (America/Chicago, CT). Every entry carries i
 - **Baseline Canvas constraints (from Dec 21–22, unchanged on Dec 24):** Grok Canvas uses the monochrome host theme and display-only signal rows; styled interactive view lives on the standalone webpage/app.
 - **Node 20 deprecation warning in Actions:** Runs `51597632863` and `51691085764` both emitted `Node.js 20 is deprecated` for `actions/checkout@v4`, `actions/configure-pages@v5`, and `actions/setup-python@v5`.
 - **Skipped tool check (`6:34 PM CST`):** `ListRoutineRuns` declined inside an agent-initiated turn (`"show only on a turn the owner typed in their own chat"`), so the `6:01:14 PM CST` run status was read from `ListRoutines` instead.
+---
+
+## 2026-12-25 (Friday, America/Chicago)
+
+### Accomplishments
+- **Automated morning briefing sync (19 signals, Dec 24–25 overnight window):** Routine `pulse-twice-daily-briefing` fired at `6:55:28 AM CST` (`2026-12-25T12:55:28.402Z`). Committed `pulse.json` (`updatedLabel: "Dec 25, 2026 · 7:00 AM CT"`, 19 signals across all 4 lanes, blob SHA `ff08a0a62ac9b92124670d8d9a224159142b93ef`) at `6:58:35 AM CST` — commit [`d622f44a61846e81ecf97e8a9df935aabbddb1cf`](https://github.com/sperrycorey-Artjunky88/pulse-core-os/commit/d622f44a61846e81ecf97e8a9df935aabbddb1cf) (`Pulse briefing sync: Dec 25, 2026 7:00 AM CT`).
+- **Live endpoint verification (`6:58:52 AM CST` & `6:59:35 AM CST`):**
+  - [`raw.githubusercontent.com/.../main/pulse.json`](https://raw.githubusercontent.com/sperrycorey-Artjunky88/pulse-core-os/main/pulse.json): HTTP `200` with `"Dec 25, 2026 · 7:00 AM CT"` (`19` signals) at `6:58:52 AM CST`.
+  - [`raw.githack.com/.../d622f44.../pulse.json`](https://raw.githack.com/sperrycorey-Artjunky88/pulse-core-os/d622f44a61846e81ecf97e8a9df935aabbddb1cf/pulse.json): HTTP `200` with `"Dec 25, 2026 · 7:00 AM CT"` (`19` signals) at `6:58:52 AM CST`.
+  - [`raw.githack.com/.../main/pulse.json`](https://raw.githack.com/sperrycorey-Artjunky88/pulse-core-os/main/pulse.json): Initial check at `6:58:52 AM CST` returned HTTP `200` with stale `"Dec 24, 2026 · 6:05 PM CT"` (`cf-cache-status: UPDATING`, `age: 44684`). Re-check at `6:59:35 AM CST` returned HTTP `200` still serving `"Dec 24, 2026 · 6:05 PM CT"` (`cf-cache-status: HIT`, `age: 43`, `etag: W/"1e117d6384d066c4b75e2a118e31657df322e7e26c89fa10b9c3a40cc09a0a76"`).
+- **Resolved Canvas Scriptable offline fallback drift:** Updated `SIGNALS`, briefing window caption, `STAGE2_DAILY_LOGS`, and `buildScriptableCode()` offline fallback items on Canvas page [`4152d845-a256-45b5-9b13-6ed7d488883f`](https://cursor.com/canvas/store-f7a05049-efd0-4238-abbf-86fb35938993/4152d845-a256-45b5-9b13-6ed7d488883f) to mirror the Dec 25 Top Picks.
+
+### Failures and dead ends
+- **GitHub Pages deploy workflow:** Run [`51788726232`](https://github.com/sperrycorey-Artjunky88/pulse-core-os/actions/runs/51788726232) (for commit `d622f44`, created `6:58:38 AM CST`) observed at `6:59:35 AM CST` with status `completed`, conclusion `failure`; prior scheduled/push runs [`51734202181`](https://github.com/sperrycorey-Artjunky88/pulse-core-os/actions/runs/51734202181) (`11:45:28 PM CST` Dec 24) and [`51695139493`](https://github.com/sperrycorey-Artjunky88/pulse-core-os/actions/runs/51695139493) (`6:36:26 PM CST` Dec 24) both ended in `failure`.
+- **Source link checks dropped/swapped during verification:** Reuters (`reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/`) returned HTTP `401` on fetch (swapped to verified The Verge coverage); GuruFocus Neuralink article returned HTTP `403` on `HEAD` (dropped in favor of verified X primary posts).
+
+### Backtracking and changes
+- **Fixed Dec 24 open sync drift in Canvas:** Replaced stale Dec 24 morning fallback headlines in `buildScriptableCode()` with Dec 25 Top Picks (`pol-trump-ai-chip-export-bill`, `ai-openai-resumes-eim1-testing`, `ai-mcp-registry-104k-census`, `fd-time-capsule-questions`).
+
+### UX friction, blockers, and skipped work
+- **GitHub Pages remains unconfigured:** Deploy workflow runs continue to fail on push until GitHub Pages is manually enabled in repository settings; `raw.githack.com` `main` again exhibited CDN revalidation lag (`cf-cache-status: UPDATING`) immediately after push.
+- **Feed-host switch still pending owner decision:** Standalone app and widget scripts remain pointed at `raw.githack.com` until approved.
